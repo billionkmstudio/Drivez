@@ -7,11 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Car Buddy">
+<meta name="apple-mobile-web-app-title" content="Drivez">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Car Buddy 疲勞守護</title>
+<title>Drivez 疲勞守護</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&family=Saira+Extra+Condensed:wght@800&display=swap" rel="stylesheet">
@@ -200,7 +200,7 @@ footer .ver a { color: var(--accent); }
 <div class="flash" aria-hidden="true"></div>
 <div class="wrap">
   <header>
-    <a class="brand" href="./" aria-label="Car Buddy 疲勞守護"><span class="logo">Car Buddy</span><small>疲勞守護</small></a>
+    <a class="brand" href="./" aria-label="Drivez 疲勞守護"><span class="logo">Drivez</span><small>疲勞守護</small></a>
     <div class="hdr-r"><div class="engine" id="engine">—</div><a class="setlink" href="settings.html">設定</a></div>
   </header>
 
@@ -284,7 +284,7 @@ footer .ver a { color: var(--accent); }
       <a href="report.html">駕駛偵測報告</a>
       <a href="privacy.html">私隱政策</a>
     </nav>
-    <p class="ver">v1.7.0 · <a href="https://billionstudio.co.uk" target="_blank" rel="noopener">© 2026 Billion Studio</a> · <a href="mailto:info@billionstudio.app">info@billionstudio.app</a></p>
+    <p class="ver">v1.7.1 · <a href="https://billionstudio.co.uk" target="_blank" rel="noopener">© 2026 Billion Studio</a> · <a href="mailto:info@billionstudio.app">info@billionstudio.app</a></p>
   </footer>
 </div>
 <noscript>呢個頁面需要 JavaScript。</noscript>
@@ -300,7 +300,7 @@ const $ = (id) => document.getElementById(id);
 const video = $("video"), overlay = $("overlay"), octx = overlay.getContext("2d");
 
 /* ---------- settings ---------- */
-// Changelog: 1.0 first release · 1.1 louder alarm · 1.2 Buddy voice chat + footer · 1.2.1 Groq model fix + auto model recovery + footer link · 1.2.2 explicit Chinese TTS voice + voice test + voice error reporting · 1.2.3 voice language diagnostics + TTS settings hint · 1.2.4 Buddy starts chatting after an alarm ends · 1.2.5 new alarm voice line · 1.3.0 own song playback (auto from 2nd alarm, voice/button), alarm line reworded · 1.7.0 three-tier alerts (soft spoken reminder → alarm → severe alarm + rest-stop button), yawn detection needs eyes to narrow (filters singing/talking), yawn escalation · 1.6.2 Gemini model auto-discovery (nothing hard-coded) · 1.6.1 Gemini overload fallback, iPhone mic + TTS fixes, darker brand · 1.6.0 settings moved to settings.html, fullscreen removed, gray brand, iPhone voice-music unlock, Gemini model pick, whisper-large-v3 · 1.5.1 Gemini listening, WAV recording, key not shared across services, fullscreen opt-in button · 1.5.0 Groq Whisper listening (Android/iPhone), auto full screen + home-screen app, iPhone music fix · 1.4.3 two-way chat fix (listen retry, live transcript, tap-to-talk, prompt answers the driver first) · 1.4.2 brand font light grey, no plate · 1.4.1 nav links moved to footer, new navy-to-charcoal bold brand font · 1.4.0 pause-music button, hideable camera view, brand font, trip report, privacy + guide pages, driver-initiated chat + wake word. Bump the footer version on every change.
+// Changelog: 1.7.1 renamed Car Buddy to Drivez (Buddy stays as the voice character; storage keys unchanged) · 1.0 first release ·1.1 louder alarm · 1.2 Buddy voice chat + footer · 1.2.1 Groq model fix + auto model recovery + footer link · 1.2.2 explicit Chinese TTS voice + voice test + voice error reporting · 1.2.3 voice language diagnostics + TTS settings hint · 1.2.4 Buddy starts chatting after an alarm ends · 1.2.5 new alarm voice line · 1.3.0 own song playback (auto from 2nd alarm, voice/button), alarm line reworded · 1.7.0 three-tier alerts (soft spoken reminder → alarm → severe alarm + rest-stop button), yawn detection needs eyes to narrow (filters singing/talking), yawn escalation · 1.6.2 Gemini model auto-discovery (nothing hard-coded) · 1.6.1 Gemini overload fallback, iPhone mic + TTS fixes, darker brand · 1.6.0 settings moved to settings.html, fullscreen removed, gray brand, iPhone voice-music unlock, Gemini model pick, whisper-large-v3 · 1.5.1 Gemini listening, WAV recording, key not shared across services, fullscreen opt-in button · 1.5.0 Groq Whisper listening (Android/iPhone), auto full screen + home-screen app, iPhone music fix · 1.4.3 two-way chat fix (listen retry, live transcript, tap-to-talk, prompt answers the driver first) · 1.4.2 brand font light grey, no plate · 1.4.1 nav links moved to footer, new navy-to-charcoal bold brand font · 1.4.0 pause-music button, hideable camera view, brand font, trip report, privacy + guide pages, driver-initiated chat + wake word. Bump the footer version on every change.
 const CFG_KEY = "carbuddy.v2";
 const defaults = { sens: 5, closedSec: 1.2, vol: 100, fps: 12, voice: true, preview: true, chat: true, provider: "groq", apiKey: "", model: "", endpoint: "", music: true, musicVol: 90, autoHide: false, wake: false, stt: "auto", sttKey: "", fs2: false };
 let cfg = { ...defaults };
@@ -825,7 +825,7 @@ const MUSIC_RE = /播歌|放歌|放首歌|聽歌|播音樂|放音樂|唱首歌|�
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const OPENERS = [
-  "喂，我係 Car Buddy。你好似有啲攰，同我講下，今日去邊度呀？",
+  "喂，我係 Buddy。你好似有啲攰，同我講下，今日去邊度呀？",
   "打咗哈欠喇。同我傾下偈啦，你最近有冇睇啲好睇嘅劇？",
   "精神差咗少少喎。我考考你，十七加廿六等於幾多？",
   "不如傾下偈提提神，你今日食咗啲乜嘢呀？",
@@ -860,7 +860,7 @@ function addLine(who, text) {
 
 function sysPrompt() {
   const mins = running ? Math.round((performance.now() - st.startAt) / 60000) : 0;
-  return `你係「Car Buddy」，一個陪司機傾偈嘅車載語音伙伴，用香港廣東話口語回答。司機而家有疲倦跡象（近一分鐘閉眼比例約 ${Math.round(st.perclos * 100)}%，打咗 ${st.yawns} 次哈欠，已偵測約 ${mins} 分鐘）。
+  return `你係「Buddy」，一個陪司機傾偈嘅車載語音伙伴，用香港廣東話口語回答。司機而家有疲倦跡象（近一分鐘閉眼比例約 ${Math.round(st.perclos * 100)}%，打咗 ${st.yawns} 次哈欠，已偵測約 ${mins} 分鐘）。
 規則：
 1. 每次只講一至兩句短句，總共唔超過 40 個字，因為內容會用語音讀出嚟。
 2. 呢個係雙向對話。司機講咗嘢，你一定要先直接回應佢剛剛講嘅內容（佢問問題就答，佢講事情就承接），先至可以順勢再問一條簡單易答嘅輕鬆問題。唔好自說自話，唔好忽略司機講嘅嘢，亦唔好重複問已經答咗嘅問題。司機嘅說話係由語音辨識轉成文字，可能有錯字或同音字，請按上文猜佢意思；真係完全睇唔明，就簡短請佢再講一次。
