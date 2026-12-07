@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1113">
-<title>設定 · Car Buddy</title>
+<title>設定 · Drivez</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&family=Saira+Extra+Condensed:wght@800&display=swap" rel="stylesheet">
@@ -97,13 +97,13 @@ details.more > summary { cursor: pointer; padding: 10px 0; color: var(--accent);
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="brand" href="./" aria-label="Car Buddy 疲勞守護"><span class="logo">Car Buddy</span><small>疲勞守護</small></a>
-  <a class="back" href="./">← 返回 Car Buddy</a>
+  <a class="brand" href="./" aria-label="Drivez 疲勞守護"><span class="logo">Drivez</span><small>疲勞守護</small></a>
+  <a class="back" href="./">← 返回 Drivez</a>
 </header>
 
 <main>
 <h1>設定</h1>
-<p class="top-note">改動會自動儲存。呢頁會離開偵測畫面，請喺停好車時設定，完成後撳「返回 Car Buddy」。</p>
+<p class="top-note">改動會自動儲存。呢頁會離開偵測畫面，請喺停好車時設定，完成後撳「返回 Drivez」。</p>
 
 <section class="card">
   <h2>偵測</h2>
@@ -156,7 +156,7 @@ details.more > summary { cursor: pointer; padding: 10px 0; color: var(--accent);
         <option value="gemini">Google Gemini 雲端辨識</option>
         <option value="browser">瀏覽器內置辨識（手機上常有問題）</option>
       </select>
-      <p class="hint">雲端辨識會將你講嘢嗰幾秒錄音傳去該服務轉成文字，Car Buddy 本身唔會儲存錄音。</p></div>
+      <p class="hint">雲端辨識會將你講嘢嗰幾秒錄音傳去該服務轉成文字，Drivez 本身唔會儲存錄音。</p></div>
     <div class="field" id="sttKeyRow" hidden><label for="sttKey">語音辨識專用 API key</label><input id="sttKey" class="txt" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" data-k="sttKey">
       <p class="hint">只有「聽你講嘢」用嘅服務同上面「AI 供應商」唔同時先需要。</p></div>
     <label class="check"><input type="checkbox" data-k="wake" id="wake"><span>語音喚醒（實驗）：講「Buddy」就開始傾偈<br><small class="meta">會持續用咪高峰同語音辨識，較耗電，Android Chrome 可能有提示聲，iPhone 唔穩定。</small></span></label>
@@ -179,8 +179,8 @@ details.more > summary { cursor: pointer; padding: 10px 0; color: var(--accent);
     <a href="report.html">駕駛偵測報告</a>
     <a href="privacy.html">私隱政策</a>
   </nav>
-  <p>Car Buddy 係輔助提示工具，唔可以代替休息，亦唔係經安全認證嘅設備。覺得疲倦就要停車休息。</p>
-  <p class="ver">v1.7.0 · <a href="https://billionstudio.co.uk" target="_blank" rel="noopener">© 2026 Billion Studio</a> · <a href="mailto:info@billionstudio.app">info@billionstudio.app</a></p>
+  <p>Drivez 係輔助提示工具，唔可以代替休息，亦唔係經安全認證嘅設備。覺得疲倦就要停車休息。</p>
+  <p class="ver">v1.7.1 · <a href="https://billionstudio.co.uk" target="_blank" rel="noopener">© 2026 Billion Studio</a> · <a href="mailto:info@billionstudio.app">info@billionstudio.app</a></p>
 </footer>
 </div>
 
@@ -354,7 +354,7 @@ async function transcribe(blob, eng) {
       var model = cands[n], t0 = Date.now();
       out("測試緊 " + model + " …");
       try {
-        var body = { model: model, messages: [{ role: "system", content: "你係 Car Buddy，用香港廣東話回答，一句話。" }, { role: "user", content: "我而家好攰，點算？" }], max_tokens: 800, temperature: 0.8 };
+        var body = { model: model, messages: [{ role: "system", content: "你係 Buddy，用香港廣東話回答，一句話。" }, { role: "user", content: "我而家好攰，點算？" }], max_tokens: 800, temperature: 0.8 };
         if (cfg.provider === "groq" && /gpt-oss/.test(model)) body.reasoning_effort = "low";
         if (cfg.provider === "gemini") body.reasoning_effort = "low";
         var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 15000);
@@ -381,7 +381,7 @@ async function transcribe(blob, eng) {
     var v = voices.find(function (x) { return L(x) === "zh-hk"; }) || voices.find(function (x) { return /^yue/.test(L(x)); }) || voices.find(function (x) { return /zh-tw|zh-hant/.test(L(x)); }) || voices.find(function (x) { return /^zh|^cmn/.test(L(x)); });
     var msg = v ? "朗讀語音：" + v.name + "（" + v.lang + "）" : "冇搵到中文語音（手機有 " + voices.length + " 個語音）。" + (IOS ? "請喺 iPhone「設定 → 輔助使用 → 朗讀內容 → 聲音」下載粵語語音。" : "請喺手機「文字轉語音」設定，首選引擎揀 Google 文字轉語音，再安裝粵語或中文語音資料。");
     out(msg, v ? "ok" : "bad");
-    try { var u = new SpeechSynthesisUtterance("你好，我係 Car Buddy，聽到我講嘢嗎？"); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "zh-HK"; u.volume = Math.max(0.3, cfg.vol / 100); speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+    try { var u = new SpeechSynthesisUtterance("你好，我係 Buddy，聽到我講嘢嗎？"); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "zh-HK"; u.volume = Math.max(0.3, cfg.vol / 100); speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
     if (!v && !IOS) { var a = document.createElement("a"); a.href = "intent:#Intent;action=com.android.settings.TTS_SETTINGS;end"; a.textContent = "嘗試開啟手機語音設定"; a.style.marginLeft = "8px"; $("testOut").appendChild(a); }
   };
 

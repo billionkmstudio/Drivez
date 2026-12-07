@@ -1,6 +1,6 @@
 {
- "name": "Car Buddy 疲勞守護",
- "short_name": "Car Buddy",
+ "name": "Drivez 疲勞守護",
+ "short_name": "Drivez",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
